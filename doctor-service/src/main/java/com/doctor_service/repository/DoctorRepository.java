@@ -21,7 +21,7 @@ public interface DoctorRepository
 
     List<Doctor> findBySpecializationContainingIgnoreCase(String specialization);
 
-//    Optional<Doctor> findByDoctorEmail(String email);
+
 
     List<Doctor>
     findByConsultationFeeBetween(

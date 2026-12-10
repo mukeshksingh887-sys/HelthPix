@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "USER-SERVICE")
+@FeignClient(name = "USER-SERVICE",fallback = UserFeignClientFallback.class)
 public interface UserServiceClient {
 
     @GetMapping("/internal/users/{id}")

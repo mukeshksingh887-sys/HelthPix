@@ -66,7 +66,7 @@ public class DoctorController {
     /**
      * Get Doctor By User Id
      */
-    @GetMapping("/public/userbyuser/{userId}")
+    @GetMapping("/public/getByUserId/{userId}")
     public ResponseEntity<DoctorResponse> getDoctorByUserId(
             @PathVariable Long userId) {
 
@@ -149,8 +149,8 @@ public class DoctorController {
 
 
     // change Specilazation
-    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
-    @GetMapping("/search/specialization")
+//    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
+    @GetMapping("public/search/specialization")
     public ResponseEntity<List<DoctorResponse>>
     getDoctorsBySpecialization(
             @RequestParam String value) {
@@ -162,8 +162,8 @@ public class DoctorController {
     }
 
 // change Exprience years
-    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
-    @GetMapping("/experience/{years}")
+//    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
+    @GetMapping("public/experience/{years}")
     public ResponseEntity<List<DoctorResponse>> getDoctorsByExperience(
             @PathVariable Integer years) {
 
@@ -185,7 +185,7 @@ public class DoctorController {
 
 
 
-
+    @PreAuthorize("hasRole('ADMIN','DOCTOR')")
     @GetMapping("/me")
     public UserPrincipal currentUser(
             @AuthenticationPrincipal

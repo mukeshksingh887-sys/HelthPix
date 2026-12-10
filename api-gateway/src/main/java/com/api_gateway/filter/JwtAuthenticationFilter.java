@@ -35,6 +35,15 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             return chain.filter(exchange);
         }
 
+        // Allow public Doctor APIs
+        if (path.equals("/api/doctors/public") ||
+                path.startsWith("/api/doctors/public/")) {
+
+            log.info("Public Doctor API accessed: {}", path);
+
+            return chain.filter(exchange);
+        }
+
         if(path.startsWith("/api/users/create")){
             return  chain.filter(exchange);
         }
@@ -99,13 +108,29 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         String email =
                 String.valueOf(claims.get("email"));
 
-        ServerHttpRequest request =
-                exchange.getRequest()
-                        .mutate()
-                        .header("X-USER-ID", userId)
-                        .header("X-ROLE", role)
-                        .header("X-EMAIL", email)
-                        .build();
+        log.info("Authenticated user: {}, role: {}",
+                userId, role);
+
+//        ServerHttpRequest request =
+//                exchange.getRequest()
+//                        .mutate()
+//                        .header("X-USER-ID", userId)
+//                        .header("X-ROLE", role)
+//                        .header("X-EMAIL", email)
+//                        .build();
+
+        ServerHttpRequest request = exchange.getRequest()
+                .mutate()
+                .headers(headers -> {
+                    headers.remove("X-USER-ID");
+                    headers.remove("X-ROLE");
+                    headers.remove("X-EMAIL");
+
+                    headers.set("X-USER-ID", userId);
+                    headers.set("X-ROLE", role);
+                    headers.set("X-EMAIL", email);
+                })
+                .build();
 
         return chain.filter(
                 exchange.mutate()

@@ -325,6 +325,31 @@ public class PatientServiceImpl implements PatientService{
     }
 
 
+    @Transactional
+    @Override
+    public PatientResponse getPatientByUserId(Long userId) {
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() ->
+                        new PatientNotFoundException(
+                                "Patient not found: " + userId
+                        ));
+
+        UserResponse user;
+
+        try {
+            user = userServiceClient.getUserById(patient.getUserId());
+        } catch (Exception ex) {
+            log.error("Failed to fetch user: {}", patient.getUserId(), ex);
+            throw new UserNotFounException(
+                    "Unable to retrieve user from User Service"
+            );
+        }
+
+//         Return combined patient + user + history response
+        return mapPatientResponse(patient, user);
+    }
+
+
 
     @Override
     public PatientDetailsResponse getPatientProfile(
@@ -716,7 +741,7 @@ public class PatientServiceImpl implements PatientService{
 //    }
 //
 //    @Override
-//    public List<PatientResponse1> getPatientsByBloodGroup(String bloodGroup) {
+//    public List<PatientResponse> getPatientsByBloodGroup(String bloodGroup) {
 //
 //        return patientRepository.findByBloodGroup(bloodGroup)
 //                .stream()

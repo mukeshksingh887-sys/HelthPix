@@ -26,6 +26,11 @@ public class AppointmentController {
     @Autowired
     private AppointmentService appointmentService;
 
+     @GetMapping("/get")
+     public  String get(){
+         return "this is from appointment service";
+     }
+
     @PostMapping("/create")
     public ResponseEntity<AppointmentResponse> create(@RequestBody CreateAppointmentRequest request) {
 //        AppointmentResponse appointmentResponse = appointmentService.create(request);

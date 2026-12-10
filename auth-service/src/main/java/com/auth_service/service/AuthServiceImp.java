@@ -216,7 +216,8 @@ public class AuthServiceImp implements  AuthService {
 
         System.out.println("OTP : " + otp);
 
-        // Send Email Here
+
+        // Send Email Here ( WRITE SEND EMAL LOGIC )
     }
 
 
@@ -305,6 +306,7 @@ public class AuthServiceImp implements  AuthService {
 
         authRepository.save(user);
     }
+
 
 
     @Override

@@ -124,9 +124,20 @@ public class DoctorServiceImp implements DoctorService {
                                 "Doctor not found with id : "
                                         + doctorId));
 
-        UserResponse user = userServiceClient.getUserById(
-          doctor.getUserId()
-        );
+        UserResponse user;
+
+        try {
+            user = userServiceClient.getUserById(doctor.getUserId());
+        } catch (Exception ex) {
+            log.error("Failed to fetch user: {}",  doctor.getUserId(), ex);
+            throw new ResourceNotFoundException(
+                    "Unable to retrieve user from User Service"
+            );
+        }
+
+        if (user == null || user.getId() == null) {
+            throw new ResourceNotFoundException("User not found");
+        }
 
 
 //        return mapToResponse(doctor);
@@ -143,7 +154,24 @@ public class DoctorServiceImp implements DoctorService {
                                 "Doctor not found for userId : "
                                         + userId));
 
-        return mapToResponse(doctor);
+        UserResponse user;
+
+        try {
+            user = userServiceClient.getUserById(userId);
+        } catch (Exception ex) {
+            log.error("Failed to fetch user: {}",  userId, ex);
+            throw new ResourceNotFoundException(
+                    "Unable to retrieve user from User Service"
+            );
+        }
+
+        if (user == null || user.getId() == null) {
+            throw new ResourceNotFoundException("User not found");
+        }
+
+
+        // 7. Convert Entity -> Response
+        return mapToDoctorResponse(doctor,user);
     }
 
     @Override
@@ -219,14 +247,7 @@ public class DoctorServiceImp implements DoctorService {
         return mapToResponse(updatedDoctor);
     }
 
-//    @Override
-//    public DoctorResponse getByDoctorEmail(String email) {
-//
-//     Doctor doctor = doctorRepository.findByDoctorEmail(email).orElseThrow(()->
-//                new ResourceNotFoundException("Doctor not found with id : " + email));
-//     return  mapToResponse(doctor);
-//
-//    }
+
 
     @Override
     @Transactional
@@ -239,10 +260,6 @@ public class DoctorServiceImp implements DoctorService {
                                         + doctorId));
 
 
-//        userServiceClient.deleteUser(doctor.getUserId());
-//
-//
-//        doctorRepository.delete(doctor);
 
         try {
 

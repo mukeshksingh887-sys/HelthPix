@@ -49,6 +49,12 @@ public class PatientController {
         );
     }
 
+    @GetMapping("/getByUserId/{userId}")
+    public ResponseEntity<PatientResponse>getbyUserId(@PathVariable Long userId){
+        return ResponseEntity.ok(patientService.getPatientByUserId(userId));
+    }
+
+
     @GetMapping("/getAllPatient")
     public ResponseEntity<List<PatientResponse>> getAllPatients() {
 

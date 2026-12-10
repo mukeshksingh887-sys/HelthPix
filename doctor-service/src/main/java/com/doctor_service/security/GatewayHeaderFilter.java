@@ -23,6 +23,18 @@ public class GatewayHeaderFilter
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 
+        String path = request.getServletPath();
+
+        // Skip authentication for public Doctor GET APIs
+        if ("GET".equalsIgnoreCase(request.getMethod()) &&
+                (path.equals("/api/doctors/public") ||
+                        path.startsWith("/api/doctors/public/"))) {
+
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+
         log.info("request header {}",request);
         String userId = request.getHeader("X-User-Id");
         log.info("in doctor userId  :::: {}", userId);
@@ -33,11 +45,11 @@ public class GatewayHeaderFilter
         String role = request.getHeader("X-ROLE");
         log.info(" in docter role ::::{}", role);
 
-        if (userId == null || role == null) {
+        if (userId == null || role == null || userId.isBlank() || role.isBlank()) {
 
             response.setStatus(
                     HttpServletResponse.SC_UNAUTHORIZED);
-
+            response.setContentType("application/json");
             return;
         }
 

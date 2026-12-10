@@ -41,9 +41,17 @@ public class GatewayConfig {
                                 .uri("lb://PATIENT-SERVICE"))
 
                 .route("DOCTOR-SERVICE",
+                        r -> r.path("/api/doctors/public/**")
+                                .uri("lb://DOCTOR-SERVICE"))
+
+                .route("DOCTOR-SERVICE",
                         r -> r.path("/api/doctors/**")
                                 .filters(f ->
                                         f.filter(roleFilter.hasRole("ADMIN", "DOCTOR", "PATIENT")))
+                                .uri("lb://DOCTOR-SERVICE"))
+
+                .route("DOCTOR-SERVICE",
+                        r -> r.path("/api/doctors/public/**")
                                 .uri("lb://DOCTOR-SERVICE"))
 
                 .route("APPOINTMENT-SERVICE",

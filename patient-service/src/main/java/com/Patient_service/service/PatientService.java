@@ -25,6 +25,8 @@ public interface PatientService {
     @Transactional
    public   PatientResponse deletePatient(Long id);
 
+    public PatientResponse getPatientByUserId(Long userId);
+
 //    public PatientResponse updatePatient(Long id, PatientRequest request);
 //
 //    public PatientResponse PartialPatientUpdate(Long id, PatientRequest request);
